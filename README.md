@@ -26,30 +26,29 @@ $env:DB_PASSWORD=Read-Host 'Database password'
 
 No database credentials need to be added to source files. With no overrides, the local H2 database uses username `sa` and an empty password.
 
-## Endpoints
-
-All module routes start with `/api/v1`.
-
-| Method | Path | Behavior |
-| --- | --- | --- |
-| POST | `/developers` | Create developer, 201 |
-| GET | `/developers` | List developers, 200 |
-| GET | `/developers/{id}` | Retrieve developer, 200 |
-| PUT | `/developers/{id}` | Replace editable fields, 200 |
-| PATCH | `/developers/{id}` | Update supplied non-null fields, 200 |
-| GET | `/developers/search?skill=Java` | Search developer skills, 200 |
-| POST | `/projects` | Create project, 201 |
-| GET | `/projects` | List projects, 200 |
-| GET | `/projects/{id}` | Retrieve project, 200 |
-| PUT | `/projects/{id}` | Replace editable fields, 200 |
-| PATCH | `/projects/{id}` | Update supplied non-null fields, 200 |
-| GET | `/projects/search?skill=Java` | Search owner/member skills, 200 |
-| GET | `/projects/developer/{developerId}` | Projects owned by or joined by a developer, 200 |
-| DELETE | `/projects/{id}` | Delete project and its membership rows, 204 |
-| POST | `/skills` | Create a reusable skill, 201 |
-| GET | `/skills` | List skills and their IDs, 200 |
+Endpoints
+Base: http://localhost:8080/api/v1. Send JSON bodies with Content-Type: application/json.
+Method	Path	Result
+POST	/developers	Create developer (201)
+GET	/developers	List developers (200)
+GET	/developers/{id}	Get developer (200)
+PUT	/developers/{id}	Replace developer fields (200)
+PATCH	/developers/{id}	Partially update developer (200)
+GET	/developers/search?skill=Java	Find developers by skill (200)
+POST	/projects	Create project (201)
+GET	/projects	List projects (200)
+GET	/projects/{id}	Get project (200)
+PUT	/projects/{id}	Replace project fields (200)
+PATCH	/projects/{id}	Partially update project (200)
+DELETE	/projects/{id}	Delete project and memberships (204)
+GET	/projects/search?skill=Java	Search owner/member skills (200)
+GET	/projects/developer/{developerId}	Projects owned or joined (200)
+POST	/skills	Create skill (201)
+GET	/skills	List skills (200)
+GET	/status	Service metadata (200)
 
 `/health` and `/api/v1/status` remain available. Empty lists/searches return `200` with `[]`. Missing records and referenced IDs return `404`; malformed/missing required input returns `400`; applicable uniqueness conflicts return `409`. Searches match complete skill names case-insensitively and return each record once.
+
 
 ## DTO contracts
 
